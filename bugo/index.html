@@ -99,7 +99,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .ev .tag{font:600 14px/1 "Noto Serif KR",serif;color:var(--on-dark);background:var(--dark);padding:6px 10px;border-radius:2px}
 .ev .time{font:700 21px/1.3 "Noto Sans KR",sans-serif}
 .ev .place{font:700 18px/1.4 "Noto Serif KR",serif;margin:12px 0 0}
-.ev .addr{color:var(--sub);font-size:14.5px;margin:2px 0 14px}
+.ev .addr{color:var(--sub);font-size:14.5px;margin:2px 0 14px;word-break:keep-all}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .btns .main{grid-column:1/-1}
 .btns button,.btns a{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:4px;background:var(--soft);color:var(--ink);font-size:14.5px;font-weight:500;text-decoration:none;padding:0 8px;text-align:center;white-space:nowrap;word-break:keep-all}
@@ -124,6 +124,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 <div><dt>배우자</dt><dd>박주령</dd></div>
 <div><dt>자녀</dt><dd>권슬기 · 권어진 · 권경훈</dd></div>
 </dl>
+<style>
+.chief{max-width:360px;margin:22px auto 0;border:1px solid var(--line);border-radius:4px;padding:16px 18px;background:var(--paper)}
+.chief .who{font-size:13.5px;color:var(--sub)}
+.chief .btns .main{grid-column:auto}
+.chief .num{font:700 19px/1.4 "Noto Sans KR",sans-serif;margin:2px 0 12px;font-variant-numeric:tabular-nums}
+</style>
+<div class="chief">
+<div class="who">상주 연락처 · 권경훈</div>
+<div class="num">010-4787-4863</div>
+<div class="btns">
+<a class="main" href="tel:01047874863">전화하기</a>
+<button data-copy="010-4787-4863" data-msg="연락처가 복사되었습니다">번호 복사</button>
+</div>
+</div>
 </section>
 
 <style>
@@ -175,18 +189,19 @@ document.getElementById('leaves').innerHTML=
 
 const events=[
  {tag:'입관',time:'오전 11시',place:'부천장례식장',addr:'경기도 부천시 원미구 원미로 213 (춘의동)'},
- {tag:'화장',time:'오후 3시 40분',place:'서울추모공원',addr:'서울특별시 서초구 양재대로12길 74 (원지동)'}
+ {tag:'화장',time:'오후 3시 40분',place:'서울추모공원',addr:'서울특별시 서초구 양재대로12길 74 (원지동)'},
+ {tag:'장지',time:'',place:'율리마을 선산',addr:'경상남도 의령군 부림면 단원리 율리마을 선산',q:'경상남도 의령군 부림면 단원리'}
 ];
 const enc=encodeURIComponent;
 document.getElementById('events').innerHTML=events.map(e=>`
 <div class="ev">
- <div class="row"><span class="tag">${e.tag}</span><span class="time">${e.time}</span></div>
+ <div class="row"><span class="tag">${e.tag}</span>${e.time?`<span class="time">${e.time}</span>`:''}</div>
  <p class="place">${e.place}</p>
  <p class="addr">${e.addr}</p>
  <div class="btns">
   <button class="main" data-copy="${e.addr}" data-msg="주소가 복사되었습니다">주소 복사</button>
-  <a href="https://map.naver.com/p/search/${enc(e.place)}" target="_blank" rel="noopener">네이버 지도</a>
-  <a href="https://map.kakao.com/link/search/${enc(e.place)}" target="_blank" rel="noopener">카카오맵</a>
+  <a href="https://map.naver.com/p/search/${enc(e.q||e.place)}" target="_blank" rel="noopener">네이버 지도</a>
+  <a href="https://map.kakao.com/link/search/${enc(e.q||e.place)}" target="_blank" rel="noopener">카카오맵</a>
  </div>
 </div>`).join('');
 
